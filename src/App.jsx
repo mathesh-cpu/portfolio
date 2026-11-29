@@ -12,6 +12,7 @@ import FeaturedProject from './components/FeaturedProject';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import CaseStudyModal from './components/CaseStudyModal';
+import TerraformCaseStudyModal from './components/TerraformCaseStudyModal';
 import ResumeModal from './components/ResumeModal';
 import BackToTop from './components/BackToTop';
 import { useScrollReveal } from './hooks/useScrollReveal';
@@ -20,6 +21,7 @@ import { useMouseGlow } from './hooks/useMouseGlow';
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
   const [isCaseStudyOpen, setIsCaseStudyOpen] = useState(false);
+  const [isTerraformCaseStudyOpen, setIsTerraformCaseStudyOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isDocked, setIsDocked] = useState(false);
   const [scrollY, setScrollY] = useState(0);
@@ -92,7 +94,7 @@ export default function App() {
       {/* Mobile Top Navigation Header (<1024px) */}
       <NavbarMobile
         activeSection={activeSection}
-        onOpenResume={() => window.open('/resume.pdf', '_blank')}
+        onOpenResume={() => window.open('/Matheshwaran_N_Resume.pdf', '_blank')}
       />
 
       <div className="darkmate-layout-wrapper">
@@ -110,7 +112,7 @@ export default function App() {
             isDocked={isDocked}
             scrollY={scrollY}
             activeSection={activeSection}
-            onOpenResume={() => window.open('/resume.pdf', '_blank')}
+            onOpenResume={() => window.open('/Matheshwaran_N_Resume.pdf', '_blank')}
           />
         </div>
 
@@ -131,9 +133,10 @@ export default function App() {
               {/* 2. Core Systems Toolchain & Categorized Tech Stack */}
               <TechStack />
 
-              {/* 3. Featured Engineering Case Study (Single Preview Card) */}
+              {/* 3. Featured Engineering Case Studies */}
               <FeaturedProject
                 onOpenCaseStudy={() => setIsCaseStudyOpen(true)}
+                onOpenTerraformCaseStudy={() => setIsTerraformCaseStudyOpen(true)}
               />
 
               {/* 4. Academic Background & Certifications */}
@@ -153,6 +156,12 @@ export default function App() {
       <CaseStudyModal
         isOpen={isCaseStudyOpen}
         onClose={() => setIsCaseStudyOpen(false)}
+      />
+
+      {/* Deep-Dive Case Study Modal for Project 2: AWS Terraform CI/CD Pipeline */}
+      <TerraformCaseStudyModal
+        isOpen={isTerraformCaseStudyOpen}
+        onClose={() => setIsTerraformCaseStudyOpen(false)}
       />
 
       {/* Executive Resume Modal */}

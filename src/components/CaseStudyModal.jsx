@@ -6,6 +6,7 @@ import {
   CpuIcon,
   ActivityIcon,
   TerminalIcon,
+  MaximizeIcon,
 } from './Icons';
 
 export const MODAL_TABS = [
@@ -69,6 +70,7 @@ export const MODAL_TABS = [
 export default function CaseStudyModal({ isOpen, onClose }) {
   const [activeTab, setActiveTab] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [tabImages, setTabImages] = useState(MODAL_TABS.map((t) => t.src));
 
   // Keyboard navigation & ESC close
@@ -77,6 +79,12 @@ export default function CaseStudyModal({ isOpen, onClose }) {
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
+        if (isFullscreen) {
+          e.preventDefault();
+          e.stopPropagation();
+          setIsFullscreen(false);
+          return;
+        }
         onClose();
       } else if (e.key === 'ArrowLeft') {
         setActiveTab((prev) => (prev === 0 ? MODAL_TABS.length - 1 : prev - 1));
@@ -92,7 +100,7 @@ export default function CaseStudyModal({ isOpen, onClose }) {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, isFullscreen]);
 
   // Auto-loop smoothly advances to the next tab index every 3.5 seconds when active
   useEffect(() => {
@@ -204,6 +212,7 @@ export default function CaseStudyModal({ isOpen, onClose }) {
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             aria-label={`Active slide display: ${currentTab.title}`}
+            style={{ position: 'relative' }}
           >
             <img
               key={activeTab}
@@ -212,7 +221,51 @@ export default function CaseStudyModal({ isOpen, onClose }) {
               className="modal-stage-active-img"
               onError={() => handleImageError(activeTab)}
               loading="eager"
+              style={{ objectFit: 'contain' }}
             />
+
+            {/* View Full Screen Button */}
+            <button
+              type="button"
+              onClick={() => setIsFullscreen(true)}
+              className="modal-fullscreen-btn"
+              aria-label="View Full Screen"
+              style={{
+                position: 'absolute',
+                bottom: '1rem',
+                right: '1rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                padding: '0.45rem 0.85rem',
+                fontSize: '0.75rem',
+                fontFamily: 'var(--font-mono)',
+                fontWeight: 600,
+                color: 'var(--text-high)',
+                background: 'rgba(14, 14, 18, 0.88)',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
+                borderRadius: '9999px',
+                cursor: 'pointer',
+                backdropFilter: 'blur(8px)',
+                WebkitBackdropFilter: 'blur(8px)',
+                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.45)',
+                transition: 'all 0.2s ease',
+                zIndex: 4,
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)';
+                e.currentTarget.style.borderColor = 'var(--accent-cyan)';
+                e.currentTarget.style.color = '#ffffff';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(14, 14, 18, 0.88)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.16)';
+                e.currentTarget.style.color = 'var(--text-high)';
+              }}
+            >
+              <MaximizeIcon size={13} />
+              <span>View Full Screen</span>
+            </button>
           </div>
 
           {/* 3. Deep-Dive Technical Narrative Text Cards */}
@@ -283,6 +336,117 @@ export default function CaseStudyModal({ isOpen, onClose }) {
           </div>
         </div>
       </div>
+
+      {/* Full-Screen Lightbox Overlay (Higher z-index than modal) */}
+      {isFullscreen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full-screen image view"
+          onClick={() => setIsFullscreen(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 100005,
+            background: 'rgba(5, 5, 8, 0.96)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1.5rem',
+            cursor: 'zoom-out',
+          }}
+        >
+          {/* High-contrast Top-Right Close Button (X mark) */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsFullscreen(false);
+            }}
+            aria-label="Close full-screen view (Esc)"
+            style={{
+              position: 'fixed',
+              top: '1.25rem',
+              right: '1.5rem',
+              zIndex: 100010,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              background: 'rgba(255, 255, 255, 0.12)',
+              border: '1px solid rgba(255, 255, 255, 0.25)',
+              color: '#ffffff',
+              borderRadius: '9999px',
+              padding: '0.55rem 1rem',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.8rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+              backdropFilter: 'blur(10px)',
+              WebkitBackdropFilter: 'blur(10px)',
+              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.6)',
+              transition: 'all 0.2s ease',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = 'rgba(239, 68, 68, 0.9)';
+              e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 1)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.12)';
+              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.25)';
+            }}
+          >
+            <CloseIcon size={16} />
+            <span>CLOSE (ESC)</span>
+          </button>
+
+          {/* Fullscreen Image Container */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: '96vw',
+              maxHeight: '90vh',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'default',
+            }}
+          >
+            <img
+              src={tabImages[activeTab]}
+              alt={currentTab.title}
+              style={{
+                maxWidth: '94vw',
+                maxHeight: '84vh',
+                width: 'auto',
+                height: 'auto',
+                objectFit: 'contain',
+                borderRadius: '8px',
+                boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.9), 0 0 40px rgba(56, 189, 248, 0.12)',
+              }}
+            />
+            <p
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.85rem',
+                color: 'var(--text-secondary)',
+                marginTop: '1rem',
+                textAlign: 'center',
+                maxWidth: '900px',
+                lineHeight: 1.5,
+              }}
+            >
+              <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>
+                [{currentTab.num}] //{' '}
+              </span>
+              <span>{currentTab.description || currentTab.title}</span>
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -185,7 +185,7 @@ export default function ResumeModal({ isOpen, onClose }) {
           }}
         >
           <a
-            href="/resume.pdf"
+            href="/Matheshwaran_N_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             download="Matheshwaran_N_Resume.pdf"

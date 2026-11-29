@@ -1,15 +1,16 @@
 import React from 'react';
 
 const SKILLS = [
-  'AWS EC2',
-  'S3 Vault',
-  'Linux',
-  'Docker',
-  'Docker Compose',
-  'Prometheus',
-  'Grafana',
-  'MySQL',
-  'Kernel Tuning',
+  'Terraform (IaC)',
+  'AWS (VPC/ALB/ASG)',
+  'GitHub Actions CI/CD',
+  'Docker & Compose',
+  'Nginx',
+  'Ubuntu Linux',
+  'Bash Automation',
+  'PostgreSQL',
+  'Prometheus & Grafana',
+  'Node Exporter',
   'Disaster Recovery',
 ];
 

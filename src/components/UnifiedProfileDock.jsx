@@ -107,7 +107,7 @@ export default function UnifiedProfileDock({
               </a>
 
               <a
-                href="/resume.pdf"
+                href="/Matheshwaran_N_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hero-secondary-cta resume-cta interactive-glow"
@@ -155,7 +155,7 @@ export default function UnifiedProfileDock({
       {/* 3. Bottom: Download Resume action button + clean social icon links (GitHub, LinkedIn, Email) */}
       <div className="dock-rail-footer">
         <a
-          href="/resume.pdf"
+          href="/Matheshwaran_N_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="dock-resume-btn"

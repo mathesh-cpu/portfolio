@@ -108,7 +108,7 @@ export default function NavbarMobile({ activeSection, onOpenResume }) {
 
             <div className="mobile-drawer-cta-group">
               <a
-                href="/resume.pdf"
+                href="/Matheshwaran_N_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsOpen(false)}

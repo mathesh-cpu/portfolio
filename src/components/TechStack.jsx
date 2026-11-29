@@ -6,77 +6,77 @@ export default function TechStack() {
   const stackCategories = [
     {
       id: 'cloud',
-      category: 'Cloud Platforms (AWS & GCP)',
+      category: 'Cloud & IaC',
       icon: <CloudIcon size={16} />,
       items: [
         {
-          name: 'Cloud Platforms (AWS & GCP)',
-          meta: 'Foundational coursework and lab environments deploying EC2 compute, IAM least-privilege policies, S3 vaults, and GCP Associate Cloud Engineer track modules.',
-        },
-        {
           name: 'Amazon Web Services (AWS)',
-          meta: 'EC2 instances, S3 vaults, VPC security groups, and zero-credential IAM instance profiles.',
+          meta: 'VPC, EC2 compute, Application Load Balancers (ALB), Auto Scaling Groups (ASG), S3, and least-privilege IAM roles.',
         },
         {
           name: 'Google Cloud Platform (GCP)',
-          meta: 'Practical labs in the GCP Associate Cloud Engineer track, Compute Engine, and Cloud Storage lifecycles.',
+          meta: 'Cloud Skills Boost Labs, Associate Cloud Engineer learning path, and practical cloud infrastructure labs.',
+        },
+        {
+          name: 'Terraform',
+          meta: 'Infrastructure as Code (IaC) modular provisioning, declarative AWS resources, and S3 remote state locking.',
         },
       ],
     },
     {
-      id: 'systems',
-      category: 'Linux OS & Containerization',
+      id: 'devops',
+      category: 'DevOps & Containers',
       icon: <ServerIcon size={16} />,
       items: [
         {
-          name: 'Linux & Bash',
-          meta: 'Hands-on practice configuring Linux environments (Ubuntu), kernel swap allocation, cron automation, and basic shell utilities for system routines.',
+          name: 'GitHub Actions (CI/CD)',
+          meta: 'Automated validation, planning, and deployment workflows with manual workflow_dispatch teardown.',
         },
         {
-          name: 'Docker & Compose',
-          meta: 'Practical lab experience containerizing multi-tier web applications, creating declarative docker-compose configurations, and managing isolated networks.',
+          name: 'Docker & Docker Compose',
+          meta: 'Multi-container application orchestration, custom Dockerfiles, volume persistence, and isolated networks.',
         },
         {
-          name: 'Systems Administration',
-          meta: 'Systemd service units, process isolation, host resource tuning, and terminal debugging.',
+          name: 'Nginx, Git & GitHub',
+          meta: 'Reverse proxy routing, containerized web servers, Git branch management, and collaborative version control.',
         },
       ],
     },
     {
-      id: 'observability',
-      category: 'Telemetry & Observability',
+      id: 'linux',
+      category: 'Linux & Networking',
       icon: <ActivityIcon size={16} />,
       items: [
         {
-          name: 'Prometheus & Grafana',
-          meta: 'Hands-on setup collecting host metrics (Node Exporter) and container stats (cAdvisor) into dashboard visualizations.',
+          name: 'Ubuntu Linux & Bash Scripting',
+          meta: 'System administration, shell scripting, Cron automation, SSH security, and process management.',
         },
         {
-          name: 'Node Exporter & cAdvisor',
-          meta: 'Metric exporters streaming real-time CPU saturation, memory headroom, and container state.',
+          name: 'Networking Fundamentals',
+          meta: 'TCP/IP, HTTP/HTTPS protocols, DNS resolution, and port routing.',
         },
         {
-          name: 'Dashboard Telemetry',
-          meta: 'Configured visual telemetry dashboards and time-series monitoring for instant issue identification.',
+          name: 'Subnets & Security Groups',
+          meta: 'VPC subnets, CIDR architecture, route tables, and least-privilege Security Group chaining.',
         },
       ],
     },
     {
-      id: 'storage',
-      category: 'Datastores & Recovery',
+      id: 'databases',
+      category: 'Databases & Monitoring',
       icon: <DatabaseIcon size={16} />,
       items: [
         {
           name: 'PostgreSQL',
-          meta: 'Configured local and containerized database instances, structured persistent volume mounts, and practiced automated logical backups with pg_dump.',
+          meta: 'Containerized database deployments, persistent volume durability, and logical backups with pg_dump.',
         },
         {
-          name: 'Disaster Recovery (DR)',
-          meta: 'Simulated table drops and verified automated database restoration routines from Amazon S3 snapshots.',
+          name: 'Prometheus & Node Exporter',
+          meta: 'Real-time host and container telemetry streaming CPU, memory pressure, and performance counters.',
         },
         {
-          name: 'Storage & Volume Mounts',
-          meta: 'Docker volume binding, persistent storage mounts, and disk saturation monitoring.',
+          name: 'Grafana',
+          meta: 'Visual dashboards, telemetry time-series analysis, and real-time infrastructure observability.',
         },
       ],
     },

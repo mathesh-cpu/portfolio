@@ -42,15 +42,18 @@ export default function UnifiedProfileDock({
     }
   };
 
-  // GPU-accelerated hero-to-sidebar morph transition
-  const dynamicTransform = isDocked
-    ? 'translate3d(0, 0, 0) scale(1)'
-    : `translate3d(-50%, ${-Math.min(scrollY, 120)}px, 0) scale(1)`;
+  // GPU-accelerated hero-to-sidebar morph transition (desktop >= 1024px only)
+  const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 1024;
+  const dynamicTransform = isMobileViewport
+    ? undefined
+    : isDocked
+      ? 'translate3d(0, 0, 0) scale(1)'
+      : `translate3d(-50%, ${-Math.min(scrollY, 120)}px, 0) scale(1)`;
 
   return (
     <aside
       className={`unified-profile-dock ${isDocked ? 'is-docked' : 'at-hero interactive-glow'}`}
-      style={{ transform: dynamicTransform }}
+      style={dynamicTransform ? { transform: dynamicTransform } : undefined}
       aria-label="Profile Identity & Navigation"
     >
       {/* 1. Header / Avatar Row (Top) */}

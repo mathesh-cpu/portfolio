@@ -34,10 +34,15 @@ export default function App() {
   // Initialize interactive mouse cursor glow tracker
   useMouseGlow();
 
-  // Monitor scroll for Hero-to-Sidebar Docking morph (smooth threshold between 85px and 150px)
+  // Monitor scroll for Hero-to-Sidebar Docking morph (desktop >= 1024px only)
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
+      if (window.innerWidth < 1024) {
+        setIsDocked(false);
+        setScrollY(0);
+        return;
+      }
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const y = window.scrollY;
@@ -54,8 +59,12 @@ export default function App() {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   // Section tracking via IntersectionObserver

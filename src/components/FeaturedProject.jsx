@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect, useLayoutEffect } from 'react';
+import React, { useRef, useState, useLayoutEffect } from 'react';
 import {
   GithubIcon,
   ExternalLinkIcon,
@@ -224,49 +224,29 @@ export default function FeaturedProject({
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const [progress, setProgress] = useState(0);
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
-  );
 
-  // Track viewport size to enable sticky horizontal scroll only on desktop (>=768px)
-  useEffect(() => {
-    const onResize = () => {
-      setIsDesktop(window.innerWidth >= 768);
-    };
-    window.addEventListener('resize', onResize, { passive: true });
-    onResize();
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-
-  // Exact 1:1 dynamic scroll height & smooth vertical-to-horizontal driver (Desktop >= 768px)
+  // Exact 1:1 dynamic scroll height & smooth vertical-to-horizontal driver (All viewports: Mobile + Desktop)
   useLayoutEffect(() => {
     const wrapperEl = wrapperRef.current;
     const viewportEl = viewportRef.current;
     const trackEl = trackRef.current;
     if (!wrapperEl || !viewportEl || !trackEl) return;
 
-    if (!isDesktop) {
-      wrapperEl.style.height = 'auto';
-      trackEl.style.transform = 'none';
-      setProgress(0);
-      return;
-    }
-
     let maxTranslate = 0;
     let rafId = null;
 
     const applyScrollTransform = () => {
       const rect = wrapperEl.getBoundingClientRect();
-      const scrollable = Math.max(0, rect.height - window.innerHeight);
+      const scrollable = Math.max(1, rect.height - viewportEl.offsetHeight);
       const scrolled = Math.min(Math.max(-rect.top, 0), scrollable);
-      const nextProgress = scrollable > 0 ? scrolled / scrollable : 0;
+      const nextProgress = scrolled / scrollable;
       trackEl.style.transform = `translate3d(${-nextProgress * maxTranslate}px, 0, 0)`;
       setProgress(nextProgress);
     };
 
     const measureAndSync = () => {
       maxTranslate = Math.max(0, trackEl.scrollWidth - viewportEl.clientWidth);
-      wrapperEl.style.height = `${window.innerHeight + maxTranslate}px`;
+      wrapperEl.style.height = `${viewportEl.offsetHeight + maxTranslate}px`;
       applyScrollTransform();
     };
 
@@ -314,7 +294,7 @@ export default function FeaturedProject({
       });
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [isDesktop]);
+  }, []);
 
   const handleCardOpen = (project) => {
     if (project.modalType === 'soc') {
@@ -362,7 +342,10 @@ export default function FeaturedProject({
         </div>
 
         {/* Horizontal Translating Track of All 5 Full-Detail Project Cards */}
-        <div ref={trackRef} className="projects-scroll-track">
+        <div
+          ref={trackRef}
+          className="projects-scroll-track"
+        >
           {ALL_PROJECTS.map((project, idx) => (
             <article
               key={project.id}

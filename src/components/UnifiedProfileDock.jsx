@@ -9,13 +9,12 @@ import {
 } from './Icons';
 
 const FALLBACK_AVATAR =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23121216'/%3E%3Ccircle cx='60' cy='45' r='22' fill='%2338bdf8' opacity='0.8'/%3E%3Cpath d='M25 105c0-19.33 15.67-35 35-35s35 15.67 35 35' fill='%2338bdf8' opacity='0.8'/%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23060a10'/%3E%3Ccircle cx='60' cy='45' r='22' fill='%2322d3ee' opacity='0.8'/%3E%3Cpath d='M25 105c0-19.33 15.67-35 35-35s35 15.67 35 35' fill='%2322d3ee' opacity='0.8'/%3E%3C/svg%3E";
 
 export default function UnifiedProfileDock({
   isDocked,
   scrollY = 0,
   activeSection,
-  onOpenResume,
 }) {
   const [imgSrc, setImgSrc] = useState('/assets/profile.png');
 
@@ -28,11 +27,11 @@ export default function UnifiedProfileDock({
   };
 
   const navItems = [
-    { id: 'overview', label: 'OVERVIEW', num: '01' },
-    { id: 'stack', label: 'TECH STACK', num: '02' },
-    { id: 'projects', label: 'WORK // CASE STUDY', num: '03' },
-    { id: 'education', label: 'EDUCATION', num: '04' },
-    { id: 'contact', label: 'CONTACT', num: '05' },
+    { id: 'overview', label: 'OVERVIEW', num: '01', offset: 0 },
+    { id: 'stack', label: 'TECH STACK', num: '02', offset: 14 },
+    { id: 'projects', label: 'WORK // PROJECTS', num: '03', offset: 4 },
+    { id: 'education', label: 'EDUCATION', num: '04', offset: 18 },
+    { id: 'contact', label: 'CONTACT', num: '05', offset: 8 },
   ];
 
   const handleNavClick = (e, id) => {
@@ -43,21 +42,21 @@ export default function UnifiedProfileDock({
     }
   };
 
-  // On desktop, dynamic translate3d for parallax sync at hero and GPU-accelerated docked transition
+  // GPU-accelerated hero-to-sidebar morph transition
   const dynamicTransform = isDocked
     ? 'translate3d(0, 0, 0) scale(1)'
     : `translate3d(-50%, ${-Math.min(scrollY, 120)}px, 0) scale(1)`;
 
   return (
     <aside
-      className={`unified-profile-dock interactive-glow ${isDocked ? 'is-docked' : 'at-hero'}`}
+      className={`unified-profile-dock ${isDocked ? 'is-docked' : 'at-hero interactive-glow'}`}
       style={{ transform: dynamicTransform }}
       aria-label="Profile Identity & Navigation"
     >
       {/* 1. Header / Avatar Row (Top) */}
       <div className="dock-identity-header">
         <div className="dock-identity-top-row">
-          {/* Clean Cutout Portrait with White Contour Outline */}
+          {/* Clean Cutout Portrait with White Contour Outline (hero) -> Circular Thumb (docked) */}
           <div className="dock-avatar-stage">
             <div className="dock-avatar-frame">
               <img
@@ -67,11 +66,11 @@ export default function UnifiedProfileDock({
                 onError={handleImageError}
                 loading="eager"
               />
-              <span className="dock-beacon-status" title="Open to Entry-Level & Fresher Roles" />
+              <span className="dock-beacon-status" title="Open to Entry-Level & Freshers" />
             </div>
           </div>
 
-          {/* Text Block (Name & Dynamic Subtitle) */}
+          {/* Text Block (Name, Subtitle & CTAs) */}
           <div className="dock-text-block">
             {/* Monospace Greeting Pill (Expansive hero only) */}
             <div className="dock-greeting-pill-wrap">
@@ -84,22 +83,28 @@ export default function UnifiedProfileDock({
             {/* Name */}
             <h1 className="dock-author-name">Matheshwaran N</h1>
 
-            {/* Dynamic Typewriter Subtitle */}
+            {/* Dynamic Typewriter Subtitle (hero) / Compact Subtitle (docked) */}
             <div className="dock-typewriter-row">
-              <Typewriter className="dock-typewriter" />
+              {isDocked ? (
+                <span className="dock-compact-subtitle">
+                  Cloud Infrastructure &amp; Security Operations
+                </span>
+              ) : (
+                <Typewriter className="dock-typewriter" />
+              )}
             </div>
 
-            {/* Short Bio (Expansive hero only) */}
+            {/* Full Bio (Expansive hero only) */}
             <p className="dock-short-bio">
               {isDocked
-                ? 'Aspiring Cloud & Systems Engineer | AWS & GCP, Linux, Docker, Telemetry'
-                : 'Entry-level Cloud & Systems Engineer from Madurai / Chennai, India. Strong foundation in Linux administration, Docker container orchestration, AWS core services, and Google Cloud infrastructure through hands-on practical labs in the GCP Associate Cloud Engineer track. Passionate about multi-cloud architecture, automation, and building observable, fault-tolerant systems.'}
+                ? 'Cloud Infrastructure & Security Operations | Splunk, Wazuh, AWS, Terraform'
+                : 'Entry-level Cloud Infrastructure & Security Operations Engineer from Madurai / Chennai, India. Hands-on experience in multi-source SIEM threat hunting (Splunk Cloud), Wazuh endpoint hardening, phishing forensics, AWS Terraform IaC, Docker containerization, and automated disaster recovery.'}
             </p>
 
-            {/* Dual Primary CTAs (Expansive hero only) */}
+            {/* Primary CTAs including Dual Resume Links (Expansive hero only) */}
             <div className="dock-ctas-row">
               <a
-                href="mailto:matheshwaran1300@gmail.com?subject=Opportunity%20Inquiry%20-%20Cloud%20%26%20Systems%20Engineer"
+                href="mailto:matheshwaran1300@gmail.com?subject=Opportunity%20Inquiry%20-%20Cloud%20%26%20SOC%20Engineer"
                 className="hero-primary-cta email-cta interactive-glow"
               >
                 <span className="btn-icon">✉️</span>
@@ -107,37 +112,55 @@ export default function UnifiedProfileDock({
               </a>
 
               <a
+                href="/Matheshwaran_N_SOC_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-secondary-cta resume-cta interactive-glow"
+                aria-label="Open SOC Resume PDF"
+              >
+                <FileTextIcon size={14} />
+                <span>SOC RESUME</span>
+                <ExternalLinkIcon size={11} style={{ opacity: 0.7 }} />
+              </a>
+
+              <a
                 href="/Matheshwaran_N_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hero-secondary-cta resume-cta interactive-glow"
-                aria-label="View or Download Resume"
+                aria-label="Open Cloud Resume PDF"
               >
-                <span className="btn-icon">📄</span>
-                <span>VIEW RESUME</span>
+                <FileTextIcon size={14} />
+                <span>CLOUD RESUME</span>
+                <ExternalLinkIcon size={11} style={{ opacity: 0.7 }} />
               </a>
             </div>
           </div>
         </div>
 
-        {/* Pulsing Status Pill (Docked State Header) */}
+        {/* Status Indicator (Docked State Header — unclipped, borderless) */}
         <div className="dock-status-pill-wrap">
           <span className="dock-status-pill">
             <span className="dock-status-dot" aria-hidden="true" />
-            <span>Open to Entry-Level &amp; Fresher Roles</span>
+            <span>Open to Entry-Level &amp; Freshers</span>
           </span>
         </div>
       </div>
 
-      {/* 2. Middle: High-precision section navigation links (#overview, #stack, #projects, #education, #contact) */}
+      {/* 2. Middle: Organic Staggered Navigation (01-05) with subtle micro-splash behind ONLY these 5 links */}
       <nav className="dock-nav-anchors" aria-label="Section Navigation">
+        <div className="nav-micro-splash" aria-hidden="true" />
         <ul>
           {navItems.map((item) => {
             const isActive =
               activeSection === item.id ||
               (item.id === 'projects' && (activeSection === 'work' || activeSection === 'projects'));
             return (
-              <li key={item.id}>
+              <li
+                key={item.id}
+                className="dock-nav-li"
+                style={{ '--stagger-x': `${item.offset}px` }}
+              >
                 <a
                   href={`#${item.id}`}
                   onClick={(e) => handleNavClick(e, item.id)}
@@ -152,19 +175,33 @@ export default function UnifiedProfileDock({
         </ul>
       </nav>
 
-      {/* 3. Bottom: Download Resume action button + clean social icon links (GitHub, LinkedIn, Email) */}
+      {/* 3. Bottom: Dual Resume Links + Social Icons (floating directly on #060a10) */}
       <div className="dock-rail-footer">
-        <a
-          href="/Matheshwaran_N_Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="dock-resume-btn"
-          aria-label="Download Resume"
-        >
-          <FileTextIcon size={14} />
-          <span>Download Resume</span>
-          <ExternalLinkIcon size={11} style={{ opacity: 0.6, marginLeft: 'auto' }} />
-        </a>
+        <div className="dock-dual-resumes">
+          <a
+            href="/Matheshwaran_N_SOC_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="dock-resume-btn"
+            aria-label="Download SOC Resume PDF"
+          >
+            <FileTextIcon size={13} />
+            <span>SOC Resume</span>
+            <ExternalLinkIcon size={11} style={{ opacity: 0.6, marginLeft: 'auto' }} />
+          </a>
+
+          <a
+            href="/Matheshwaran_N_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="dock-resume-btn"
+            aria-label="Download Cloud Resume PDF"
+          >
+            <FileTextIcon size={13} />
+            <span>Cloud Resume</span>
+            <ExternalLinkIcon size={11} style={{ opacity: 0.6, marginLeft: 'auto' }} />
+          </a>
+        </div>
 
         <div className="dock-social-links" aria-label="Social Links">
           <a

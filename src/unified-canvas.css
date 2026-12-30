@@ -1,0 +1,471 @@
+/* ==========================================================================
+   UNIFIED BORDERLESS CANVAS (#060a10) + STICKY HORIZONTAL PROJECT TRACK
+   Preserves original Hero-to-Sidebar morph, rich cards & reveal animations
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #060a10;
+  --bg-surface: #0b111a;
+  --bg-surface-hover: #101926;
+  --bg-surface-active: #142030;
+  --bg-inset: #080d14;
+  --accent-cyan: #22d3ee;
+  --accent-cyan-rgb: 34, 211, 238;
+  --accent-cyan-soft: rgba(34, 211, 238, 0.1);
+}
+
+/* CRITICAL: overflow-x: clip + overflow-y: visible ensures document is the sole scroll container so position: sticky pins flawlessly */
+html,
+body,
+#root,
+.portfolio-app-root,
+.darkmate-layout-wrapper,
+.main-scrolling-container,
+.main-scrolling-feed-inner,
+.editorial-main-feed {
+  background-color: #060a10 !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+
+/* ==========================================================================
+   BORDERLESS DOCKED LEFT SIDEBAR (Hugs far-left edge on unified #060a10)
+   Hero state (at-hero) keeps the expansive card & scroll morph intact.
+   ========================================================================== */
+
+.unified-profile-dock.is-docked {
+  background: transparent !important;
+  border: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+  width: 268px !important;
+  min-width: 268px !important;
+  max-width: 268px !important;
+  padding: 2rem 0.75rem 1.75rem 1.25rem !important;
+  overflow-x: visible !important;
+}
+
+.unified-profile-dock.is-docked:hover {
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove horizontal divider lines inside the docked left rail */
+.unified-profile-dock.is-docked .dock-identity-header {
+  border-bottom: none !important;
+  padding-bottom: 0.75rem !important;
+}
+
+.unified-profile-dock.is-docked .dock-rail-footer {
+  border-top: none !important;
+  padding-top: 0.75rem !important;
+  max-height: 180px !important;
+}
+
+/* Circular profile thumb in docked state */
+.unified-profile-dock.is-docked .dock-avatar-frame {
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(34, 211, 238, 0.35) !important;
+  background: #0b111a !important;
+}
+
+.unified-profile-dock.is-docked .dock-compact-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: #94a3b8;
+  line-height: 1.3;
+  display: block;
+}
+
+.unified-profile-dock.is-docked .dock-typewriter-row {
+  min-height: auto !important;
+  margin-top: 0.1rem;
+}
+
+/* Fix status badge right-edge clipping & remove heavy box */
+.unified-profile-dock.is-docked .dock-status-pill {
+  background: transparent !important;
+  border: none !important;
+  padding: 0.15rem 0 !important;
+  white-space: normal !important;
+  line-height: 1.35 !important;
+  font-size: 0.68rem !important;
+  color: #34d399 !important;
+  overflow: visible !important;
+}
+
+/* Organic staggered navigation links (01-05) with subtle micro-splash behind ONLY these 5 links */
+.unified-profile-dock.is-docked .dock-nav-anchors {
+  position: relative !important;
+  padding: 1rem 0 !important;
+  margin: 0.75rem 0 !important;
+}
+
+.nav-micro-splash {
+  display: none;
+}
+
+.unified-profile-dock.is-docked .nav-micro-splash {
+  display: block;
+  position: absolute;
+  inset: -14px -18px -14px -14px;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 16% 20%, rgba(34, 211, 238, 0.24) 0, rgba(34, 211, 238, 0.24) 1.5px, transparent 2.6px),
+    radial-gradient(circle at 66% 12%, rgba(59, 130, 246, 0.2) 0, rgba(59, 130, 246, 0.2) 1.1px, transparent 2.2px),
+    radial-gradient(circle at 42% 36%, rgba(34, 211, 238, 0.16) 0, rgba(34, 211, 238, 0.16) 2px, transparent 3.6px),
+    radial-gradient(circle at 80% 30%, rgba(34, 211, 238, 0.22) 0, rgba(34, 211, 238, 0.22) 1.1px, transparent 2.3px),
+    radial-gradient(circle at 12% 52%, rgba(59, 130, 246, 0.22) 0, rgba(59, 130, 246, 0.22) 1.5px, transparent 2.8px),
+    radial-gradient(circle at 56% 58%, rgba(34, 211, 238, 0.2) 0, rgba(34, 211, 238, 0.2) 1.3px, transparent 2.5px),
+    radial-gradient(circle at 86% 64%, rgba(59, 130, 246, 0.18) 0, rgba(59, 130, 246, 0.18) 1.8px, transparent 3.2px),
+    radial-gradient(circle at 28% 76%, rgba(34, 211, 238, 0.24) 0, rgba(34, 211, 238, 0.24) 1.1px, transparent 2.3px),
+    radial-gradient(circle at 72% 84%, rgba(34, 211, 238, 0.15) 0, rgba(34, 211, 238, 0.15) 2px, transparent 3.5px),
+    radial-gradient(circle at 38% 92%, rgba(59, 130, 246, 0.19) 0, rgba(59, 130, 246, 0.19) 1.2px, transparent 2.5px),
+    radial-gradient(ellipse at 45% 50%, rgba(34, 211, 238, 0.065) 0%, rgba(59, 130, 246, 0.04) 45%, transparent 72%);
+  opacity: 0.6;
+  -webkit-mask-image: radial-gradient(ellipse at 45% 50%, #000 35%, transparent 90%);
+  mask-image: radial-gradient(ellipse at 45% 50%, #000 35%, transparent 90%);
+}
+
+.unified-profile-dock.is-docked .dock-nav-anchors ul {
+  position: relative;
+  z-index: 1;
+  gap: 0.65rem;
+}
+
+.unified-profile-dock.is-docked .dock-nav-li {
+  transform: translateX(var(--stagger-x, 0px));
+}
+
+.unified-profile-dock.is-docked .dock-nav-item {
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  padding: 0.25rem 0 !important;
+  display: inline-flex !important;
+  width: fit-content !important;
+  transform-origin: left center !important;
+  transition: all 200ms ease !important;
+  white-space: nowrap !important;
+}
+
+.unified-profile-dock.is-docked .dock-nav-item:hover {
+  color: #22d3ee !important;
+  background: transparent !important;
+  transform: scale(1.13) !important;
+}
+
+.unified-profile-dock.is-docked .dock-nav-item:hover .dock-nav-idx {
+  color: #22d3ee !important;
+}
+
+.unified-profile-dock.is-docked .dock-nav-item.active {
+  color: #22d3ee !important;
+  background: transparent !important;
+  border-left: none !important;
+}
+
+/* Bottom-left dual resume links floating cleanly on #060a10 */
+.dock-dual-resumes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.unified-profile-dock.is-docked .dock-resume-btn {
+  background: transparent !important;
+  border: none !important;
+  padding: 0.25rem 0 !important;
+  color: #cbd5e1 !important;
+  font-size: 0.76rem !important;
+}
+
+.unified-profile-dock.is-docked .dock-resume-btn:hover {
+  color: #22d3ee !important;
+  background: transparent !important;
+  transform: translateX(3px) !important;
+  animation: none !important;
+}
+
+.unified-profile-dock.is-docked .dock-social-btn {
+  background: transparent !important;
+  border: none !important;
+  width: 28px !important;
+  height: 28px !important;
+  color: #64748b !important;
+}
+
+.unified-profile-dock.is-docked .dock-social-btn:hover {
+  color: #22d3ee !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Subtle varied horizontal offsets so right-side sections don't form a rigid straight seam */
+@media (min-width: 1024px) {
+  .main-scrolling-container.is-docked {
+    margin-left: 268px !important;
+    width: calc(100% - 268px) !important;
+    max-width: calc(100% - 268px) !important;
+  }
+
+  .main-scrolling-feed-inner {
+    padding: 0 2.75rem 0 1.75rem !important;
+  }
+
+  .offset-var-a {
+    padding-left: 0.5rem;
+  }
+
+  .offset-var-b {
+    padding-left: 2.25rem;
+  }
+}
+
+/* Keep the hero bio slightly compact enough with 3 CTAs */
+.unified-profile-dock.at-hero .dock-ctas-row {
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   STICKY VERTICAL-TO-HORIZONTAL PROJECT TRACK (03 // WORK // PROJECTS)
+   ========================================================================== */
+
+.projects-sticky-outer {
+  position: relative;
+  height: auto;
+  scroll-margin-top: 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.projects-sticky-inner {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  overflow: hidden;
+  padding: 2rem 0;
+}
+
+.projects-sticky-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.projects-sticky-title {
+  margin-bottom: 0 !important;
+  font-size: clamp(1.65rem, 2.7vw, 2.35rem) !important;
+}
+
+.projects-progress-hud {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+.projects-progress-count {
+  color: #22d3ee;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.projects-progress-track {
+  width: 110px;
+  height: 3px;
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.projects-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22d3ee, #10b981);
+  border-radius: 9999px;
+  transition: width 100ms linear;
+}
+
+.projects-scroll-hint {
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+
+.projects-scroll-track {
+  display: flex;
+  align-items: stretch;
+  gap: 2rem;
+  padding-right: 4rem;
+  will-change: transform;
+  width: max-content;
+}
+
+.sticky-project-card {
+  width: min(560px, 68vw);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0b111a !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  max-height: none;
+  cursor: pointer;
+}
+
+.sticky-cover-frame {
+  height: 210px !important;
+  flex-shrink: 0;
+}
+
+.sticky-showcase-body {
+  padding: 1.25rem 1.4rem 1.35rem !important;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sticky-card-title {
+  font-size: clamp(1.1rem, 1.5vw, 1.32rem) !important;
+  margin-bottom: 0.5rem !important;
+  line-height: 1.25 !important;
+}
+
+.sticky-card-desc {
+  font-size: 0.82rem !important;
+  line-height: 1.5 !important;
+  margin-bottom: 0.9rem !important;
+  color: #94a3b8 !important;
+}
+
+.sticky-card-badges {
+  gap: 0.4rem !important;
+  margin-bottom: 0.95rem !important;
+}
+
+.sticky-tool-badge {
+  padding: 0.25rem 0.55rem !important;
+  font-size: 0.68rem !important;
+}
+
+.sticky-card-actions {
+  margin-top: auto;
+  padding-top: 0.85rem !important;
+  padding-bottom: 0.1rem !important;
+  display: flex;
+  justify-content: flex-start;
+  border-top: 1px solid rgba(148, 163, 184, 0.1) !important;
+}
+
+.sticky-github-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem !important;
+  font-family: var(--font-mono);
+  font-size: 0.72rem !important;
+  font-weight: 500;
+  color: #cbd5e1 !important;
+  background: rgba(15, 23, 42, 0.7) !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  border-radius: 9999px !important;
+  transition: all 180ms ease;
+}
+
+.sticky-github-pill:hover {
+  color: #22d3ee !important;
+  border-color: rgba(34, 211, 238, 0.55) !important;
+  background: rgba(34, 211, 238, 0.08) !important;
+  transform: translateY(-1px);
+}
+
+/* Modal Dual Resume Links */
+.modal-footer-dual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.modal-resume-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.modal-resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  transition: all 180ms ease;
+}
+
+.modal-resume-link:hover {
+  border-color: #22d3ee;
+  color: #22d3ee;
+}
+
+.mobile-resume-cta-secondary {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+}
+
+/* ==========================================================================
+   MOBILE FALLBACK (< 768px): Natural Vertical Stacking (no sticky lock)
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .projects-sticky-outer {
+    height: auto !important;
+    padding: 4rem 0 !important;
+  }
+
+  .projects-sticky-inner {
+    position: static !important;
+    height: auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .projects-progress-hud {
+    display: none !important;
+  }
+
+  .projects-scroll-track {
+    flex-direction: column !important;
+    width: 100% !important;
+    transform: none !important;
+    gap: 1.75rem !important;
+  }
+
+  .sticky-project-card {
+    width: 100% !important;
+    max-height: none !important;
+  }
+
+  .sticky-cover-frame {
+    height: 200px !important;
+  }
+}
+
+/* Ensure directional scroll-reveal animations remain crisp */
+.editorial-section {
+  padding: 6.5rem 0;
+}

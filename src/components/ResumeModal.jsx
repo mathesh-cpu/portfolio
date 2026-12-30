@@ -184,17 +184,30 @@ export default function ResumeModal({ isOpen, onClose }) {
             gap: '1rem',
           }}
         >
-          <a
-            href="/Matheshwaran_N_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            download="Matheshwaran_N_Resume.pdf"
-            className="direct-email-btn"
-            style={{ textDecoration: 'none' }}
-          >
-            <FileTextIcon size={16} />
-            <span>Download PDF File</span>
-          </a>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <a
+              href="/Matheshwaran_N_SOC_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Matheshwaran_N_SOC_Resume.pdf"
+              className="direct-email-btn"
+              style={{ textDecoration: 'none' }}
+            >
+              <FileTextIcon size={16} />
+              <span>SOC Resume PDF</span>
+            </a>
+            <a
+              href="/Matheshwaran_N_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Matheshwaran_N_Resume.pdf"
+              className="direct-email-btn"
+              style={{ textDecoration: 'none' }}
+            >
+              <FileTextIcon size={16} />
+              <span>Cloud Resume PDF</span>
+            </a>
+          </div>
 
           <button
             type="button"

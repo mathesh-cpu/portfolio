@@ -7,6 +7,7 @@ import {
   ActivityIcon,
   TerminalIcon,
   MaximizeIcon,
+  FileTextIcon,
 } from './Icons';
 
 export const MODAL_TABS = [
@@ -322,7 +323,7 @@ export default function CaseStudyModal({ isOpen, onClose }) {
           </div>
 
           {/* Modal Footer Link */}
-          <div className="case-modal-footer">
+          <div className="case-modal-footer modal-footer-dual">
             <a
               href="https://github.com/mathesh-cpu/aws-resilient-cloud-architecture.git"
               target="_blank"
@@ -333,6 +334,29 @@ export default function CaseStudyModal({ isOpen, onClose }) {
               <span>View Project on GitHub &rarr;</span>
               <ExternalLinkIcon size={14} />
             </a>
+
+            <div className="modal-resume-links-row">
+              <a
+                href="/Matheshwaran_N_SOC_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="modal-resume-link"
+              >
+                <FileTextIcon size={14} />
+                <span>SOC Resume</span>
+                <ExternalLinkIcon size={11} />
+              </a>
+              <a
+                href="/Matheshwaran_N_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="modal-resume-link"
+              >
+                <FileTextIcon size={14} />
+                <span>Cloud Resume</span>
+                <ExternalLinkIcon size={11} />
+              </a>
+            </div>
           </div>
         </div>
       </div>

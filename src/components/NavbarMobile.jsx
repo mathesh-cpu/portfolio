@@ -7,18 +7,18 @@ import {
   MailIcon,
   PhoneIcon,
   FileTextIcon,
+  ExternalLinkIcon,
 } from './Icons';
 
-export default function NavbarMobile({ activeSection, onOpenResume }) {
+export default function NavbarMobile({ activeSection }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { id: 'hero', label: 'Home', num: '00' },
-    { id: 'overview', label: 'Overview', num: '01' },
-    { id: 'stack', label: 'Tech Stack', num: '02' },
-    { id: 'projects', label: 'Case Study', num: '03' },
-    { id: 'education', label: 'Education', num: '04' },
-    { id: 'contact', label: 'Contact', num: '05' },
+    { id: 'overview', label: 'OVERVIEW', num: '01' },
+    { id: 'stack', label: 'TECH STACK', num: '02' },
+    { id: 'projects', label: 'WORK // PROJECTS', num: '03' },
+    { id: 'education', label: 'EDUCATION', num: '04' },
+    { id: 'contact', label: 'CONTACT', num: '05' },
   ];
 
   useEffect(() => {
@@ -32,11 +32,7 @@ export default function NavbarMobile({ activeSection, onOpenResume }) {
   }, [isOpen]);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = isOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -55,12 +51,12 @@ export default function NavbarMobile({ activeSection, onOpenResume }) {
     <header className="mobile-sticky-header">
       <div className="mobile-header-inner">
         <a
-          href="#hero"
+          href="#overview"
           className="mobile-brand-link"
-          onClick={(e) => handleNavClick(e, 'hero')}
+          onClick={(e) => handleNavClick(e, 'overview')}
         >
           <span className="mobile-brand-title">MATHESHWARAN N</span>
-          <span className="mobile-brand-status-dot" title="Open to Entry-Level & Fresher Roles"></span>
+          <span className="mobile-brand-status-dot" title="Open to Entry-Level & Freshers"></span>
         </a>
 
         <button
@@ -83,7 +79,7 @@ export default function NavbarMobile({ activeSection, onOpenResume }) {
                 <span className="pulsing-ring"></span>
                 <span className="pulsing-dot"></span>
               </span>
-              <span>Open to Entry-Level &amp; Fresher Roles</span>
+              <span>Open to Entry-Level &amp; Freshers</span>
             </div>
 
             <nav className="mobile-drawer-links" aria-label="Mobile Navigation">
@@ -108,14 +104,27 @@ export default function NavbarMobile({ activeSection, onOpenResume }) {
 
             <div className="mobile-drawer-cta-group">
               <a
-                href="/Matheshwaran_N_Resume.pdf"
+                href="/Matheshwaran_N_SOC_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsOpen(false)}
                 className="mobile-resume-cta"
               >
-                <FileTextIcon size={16} />
-                <span>Download Resume</span>
+                <FileTextIcon size={15} />
+                <span>SOC Resume</span>
+                <ExternalLinkIcon size={12} />
+              </a>
+
+              <a
+                href="/Matheshwaran_N_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="mobile-resume-cta mobile-resume-cta-secondary"
+              >
+                <FileTextIcon size={15} />
+                <span>Cloud Resume</span>
+                <ExternalLinkIcon size={12} />
               </a>
 
               <div className="mobile-social-row">

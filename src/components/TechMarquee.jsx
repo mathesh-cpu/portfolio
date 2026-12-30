@@ -1,27 +1,27 @@
 import React from 'react';
 
 const SKILLS = [
-  'Terraform (IaC)',
-  'AWS (VPC/ALB/ASG)',
-  'GitHub Actions CI/CD',
-  'Docker & Compose',
-  'Nginx',
+  'Splunk Cloud (SPL)',
+  'Wazuh SIEM/FIM',
+  'MITRE ATT&CK',
+  'VirusTotal',
+  'AbuseIPDB',
   'Ubuntu Linux',
-  'Bash Automation',
-  'PostgreSQL',
+  'fail2ban & UFW',
+  'AWS (VPC/ALB/ASG)',
+  'Terraform',
+  'Docker',
+  'GitHub Actions',
   'Prometheus & Grafana',
-  'Node Exporter',
-  'Disaster Recovery',
 ];
 
 export default function TechMarquee() {
-  // Duplicate skills list to ensure seamless infinite looping
   const marqueeItems = [...SKILLS, ...SKILLS];
 
   return (
     <div className="marquee-wrapper" aria-label="Core Engineering Technologies Marquee">
       <div className="marquee-label-bar">
-        <span className="marquee-label-mono">// CONTINUOUS SYSTEMS & TOOLING PIPELINE</span>
+        <span className="marquee-label-mono">// CONTINUOUS SYSTEMS &amp; SECURITY TOOLING</span>
       </div>
       <div className="marquee-track-container">
         <div className="marquee-track">

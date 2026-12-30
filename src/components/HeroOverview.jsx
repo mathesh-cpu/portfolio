@@ -3,19 +3,23 @@ import { CpuIcon, ActivityIcon, ShieldCheckIcon } from './Icons';
 
 export default function HeroOverview() {
   return (
-    <section id="overview" className="editorial-section reveal" aria-labelledby="overview-heading">
-      <div className="section-eyebrow reveal-left">// 01 &mdash; FOUNDATIONAL FOCUS</div>
-      
+    <section
+      id="overview"
+      className="editorial-section offset-var-a reveal"
+      aria-labelledby="overview-heading"
+    >
+      <div className="section-eyebrow reveal-left">// 01 &mdash; OPERATIONAL FOCUS</div>
+
       <h2 id="overview-heading" className="editorial-heading reveal-up">
-        Building Reliability from the Ground Up: Linux, Containers &amp; Cloud Automation
+        Building, Observing &amp; Defending Infrastructure from the Ground Up
       </h2>
-      
+
       <div className="editorial-lead-container reveal-up">
         <p className="editorial-lead-paragraph">
-          As an aspiring Cloud &amp; Systems Engineer, I prioritize mastering core infrastructure fundamentals before abstracting them. I believe that reliable cloud engineering starts with strong operating system basics: understanding resource allocation, network boundaries, and automated recovery procedures.
+          As an entry-level Cloud Infrastructure &amp; Security Operations engineer, I believe defending production systems starts with knowing how they are built and operated. Understanding Linux internals, VPC boundaries, container isolation, and automated delivery makes every SIEM query and incident response playbook sharper.
         </p>
         <p className="editorial-sub-paragraph">
-          Through comprehensive practical projects, I have implemented containerized microservice stacks on AWS and Google Cloud environments, automated PostgreSQL backup pipelines with Bash and Cron, enforced zero-credential security via AWS IAM, and tracked host telemetry using Prometheus and Grafana. I am actively seeking an entry-level opportunity where I can support, automate, and grow production cloud infrastructure.
+          Across five hands-on labs, I have correlated multi-source logs in Splunk Cloud to trace a 4-stage intrusion, hardened Ubuntu endpoints under Wazuh SIEM/FIM against SSH brute-force attacks, forensically triaged spoofed phishing payloads, automated multi-AZ AWS infrastructure with Terraform and GitHub Actions, and verified sub-5-minute PostgreSQL disaster recovery from Amazon S3.
         </p>
       </div>
 
@@ -23,34 +27,34 @@ export default function HeroOverview() {
       <div className="editorial-pillars-row stagger-group">
         <div className="editorial-pillar-item reveal-right">
           <div className="pillar-metric-tag">
-            <CpuIcon size={14} className="accent-cyan" />
-            <span>KERNEL RELIABILITY</span>
+            <ShieldCheckIcon size={14} className="accent-cyan" />
+            <span>THREAT HUNTING &amp; TRIAGE</span>
           </div>
-          <div className="pillar-big-stat">100% Stability</div>
+          <div className="pillar-big-stat">3 SOC Labs</div>
           <p className="pillar-detail">
-            Configured Linux swap memory to stabilize containerized PostgreSQL on AWS EC2.
+            Splunk Cloud SPL correlation, Wazuh SSH/FIM hardening, and RFC 5322 phishing email forensics mapped to MITRE ATT&amp;CK.
           </p>
         </div>
 
         <div className="editorial-pillar-item reveal-right">
           <div className="pillar-metric-tag">
-            <ActivityIcon size={14} className="accent-green" />
-            <span>DISASTER RECOVERY</span>
+            <CpuIcon size={14} className="accent-green" />
+            <span>IAC &amp; AUTOMATION</span>
           </div>
-          <div className="pillar-big-stat">&lt; 5m Drill</div>
+          <div className="pillar-big-stat">14 AWS Resources</div>
           <p className="pillar-detail">
-            Verified end-to-end table restoration from automated Amazon S3 backup snapshots.
+            Multi-AZ VPC, ALB, ASG, and Security Group chaining deployed via Terraform &amp; GitHub Actions with $0 idle teardown.
           </p>
         </div>
 
         <div className="editorial-pillar-item reveal-right">
           <div className="pillar-metric-tag">
-            <ShieldCheckIcon size={14} className="accent-amber" />
-            <span>CLOUD SECURITY</span>
+            <ActivityIcon size={14} className="accent-amber" />
+            <span>RESILIENCE &amp; DR</span>
           </div>
-          <div className="pillar-big-stat">Zero Secrets</div>
+          <div className="pillar-big-stat">&lt; 5m Recovery</div>
           <p className="pillar-detail">
-            Secured EC2-to-S3 access exclusively via IAM Instance Profiles and IMDSv2 tokens.
+            Zero-credential IMDSv2 IAM profiles, Linux swap tuning, and verified automated S3 PostgreSQL backup restorations.
           </p>
         </div>
       </div>

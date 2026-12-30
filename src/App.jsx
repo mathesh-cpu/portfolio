@@ -13,6 +13,7 @@ import Education from './components/Education';
 import Contact from './components/Contact';
 import CaseStudyModal from './components/CaseStudyModal';
 import TerraformCaseStudyModal from './components/TerraformCaseStudyModal';
+import SocCaseStudyModal from './components/SocCaseStudyModal';
 import ResumeModal from './components/ResumeModal';
 import BackToTop from './components/BackToTop';
 import { useScrollReveal } from './hooks/useScrollReveal';
@@ -22,6 +23,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
   const [isCaseStudyOpen, setIsCaseStudyOpen] = useState(false);
   const [isTerraformCaseStudyOpen, setIsTerraformCaseStudyOpen] = useState(false);
+  const [activeSocProject, setActiveSocProject] = useState(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isDocked, setIsDocked] = useState(false);
   const [scrollY, setScrollY] = useState(0);
@@ -32,7 +34,7 @@ export default function App() {
   // Initialize interactive mouse cursor glow tracker
   useMouseGlow();
 
-  // Monitor scroll for Hero Docking into Left Sticky Rail (smooth threshold between 85px and 150px)
+  // Monitor scroll for Hero-to-Sidebar Docking morph (smooth threshold between 85px and 150px)
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
@@ -92,10 +94,7 @@ export default function App() {
       <FloatingSocialRail />
 
       {/* Mobile Top Navigation Header (<1024px) */}
-      <NavbarMobile
-        activeSection={activeSection}
-        onOpenResume={() => window.open('/Matheshwaran_N_Resume.pdf', '_blank')}
-      />
+      <NavbarMobile activeSection={activeSection} />
 
       <div className="darkmate-layout-wrapper">
         {/* Top HUD Bar: Status Beacon & IST Dynamic Clock */}
@@ -107,19 +106,18 @@ export default function App() {
 
         {/* Hero Morph Slot: Holds vertical space so profile card has its expansive hero canvas */}
         <div className="hero-morph-slot">
-          {/* Single Unified Morphing Profile Identity (Docks into 250px left vertical rail) */}
+          {/* Unified Morphing Profile Identity (Expansive Hero -> Borderless Left Rail) */}
           <UnifiedProfileDock
             isDocked={isDocked}
             scrollY={scrollY}
             activeSection={activeSection}
-            onOpenResume={() => window.open('/Matheshwaran_N_Resume.pdf', '_blank')}
           />
         </div>
 
         {/* Dedicated Main Scrolling Feed Container with explicit left offset when docked */}
         <div className={`main-scrolling-container ${isDocked ? 'is-docked' : ''}`}>
           <div className="main-scrolling-feed-inner">
-            {/* Continuous Marquee (10 tags) & 4-Column Glowing Stats Bar */}
+            {/* Continuous Marquee & 4-Column Glowing Stats Bar */}
             <div className="hero-metrics-strip-wrap reveal-up">
               <TechMarquee />
               <StatsStrip />
@@ -127,16 +125,17 @@ export default function App() {
 
             {/* Main Editorial Feed */}
             <main className="editorial-main-feed">
-              {/* 1. Architectural Overview & Reliability Principles */}
+              {/* 1. Operational Overview (Cloud & SOC) */}
               <HeroOverview />
 
-              {/* 2. Core Systems Toolchain & Categorized Tech Stack */}
+              {/* 2. Full Explanatory 4-Pillar Tech Stack */}
               <TechStack />
 
-              {/* 3. Featured Engineering Case Studies */}
+              {/* 3. Sticky Scroll-Driven Horizontal Project Track (All 5 Projects) */}
               <FeaturedProject
                 onOpenCaseStudy={() => setIsCaseStudyOpen(true)}
                 onOpenTerraformCaseStudy={() => setIsTerraformCaseStudyOpen(true)}
+                onOpenSocProject={(proj) => setActiveSocProject(proj)}
               />
 
               {/* 4. Academic Background & Certifications */}
@@ -152,16 +151,22 @@ export default function App() {
       {/* Floating Back to Top Button (After 300px scroll) */}
       <BackToTop />
 
-      {/* Deep-Dive Case Study Modal with Infinite Auto-Slider */}
-      <CaseStudyModal
-        isOpen={isCaseStudyOpen}
-        onClose={() => setIsCaseStudyOpen(false)}
+      {/* SOC Lab Case Study Modal (Projects 1-3) */}
+      <SocCaseStudyModal
+        project={activeSocProject}
+        onClose={() => setActiveSocProject(null)}
       />
 
-      {/* Deep-Dive Case Study Modal for Project 2: AWS Terraform CI/CD Pipeline */}
+      {/* Project 4 Modal: AWS Terraform CI/CD Pipeline */}
       <TerraformCaseStudyModal
         isOpen={isTerraformCaseStudyOpen}
         onClose={() => setIsTerraformCaseStudyOpen(false)}
+      />
+
+      {/* Project 5 Modal: Resilient Cloud Architecture & Backup Lab */}
+      <CaseStudyModal
+        isOpen={isCaseStudyOpen}
+        onClose={() => setIsCaseStudyOpen(false)}
       />
 
       {/* Executive Resume Modal */}
